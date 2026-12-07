@@ -53,9 +53,48 @@ if (petSelect) {
   if (petName) petSelect.value = petName;
 }
 
-document.querySelector("#contact-form")?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const status = event.currentTarget.querySelector(".form-status");
-  status.textContent = "Thank you! Our adoption team will be in touch soon.";
-  event.currentTarget.reset();
-});
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const status = contactForm.querySelector(".form-status");
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                if (status) {
+                    status.textContent =
+                        "Thank you! Your application has been received.";
+                }
+
+                contactForm.reset();
+            } else {
+                if (status) {
+                    status.textContent =
+                        "Submission failed. Please try again.";
+                }
+            }
+        } catch (error) {
+            if (status) {
+                status.textContent =
+                    "Network error. Please try again.";
+            }
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Send message";
+        }
+    });
+}
