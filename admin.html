@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Paw Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">🐾</span><span>Paw Haven</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="adopt.html">Adopt</a>
+        <a class="active" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Paw Haven dashboard</span>
+        <h1>Adoption applications</h1>
+        <p>Review applications submitted from this browser.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="admin-summary">
+          <h2>Applications</h2>
+          <p><strong id="admin-record-count">0</strong> total</p>
+        </div>
+        <div id="admin-records" aria-live="polite"></div>
+        <p class="admin-storage-note">Applications are currently saved in this browser only. They are not shared across devices or browsers.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2026 Paw Haven.</p>
+      <p><a href="index.html">Return to the website</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

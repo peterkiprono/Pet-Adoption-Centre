@@ -1,23 +1,23 @@
 const ADOPTION_RECORDS_KEY = "pawHavenAdoptionRecords";
 
 function getAdoptionRecords() {
-    try {
-        const records = JSON.parse(localStorage.getItem(ADOPTION_RECORDS_KEY));
-        return Array.isArray(records) ? records : [];
-    } catch (error) {
+    const storedRecords = localStorage.getItem(ADOPTION_RECORDS_KEY);
+    if (!storedRecords) {
         return [];
     }
+
+    const records = JSON.parse(storedRecords);
+    if (!Array.isArray(records)) {
+        throw new TypeError("Adoption records must be stored as an array.");
+    }
+
+    return records;
 }
 
 function saveAdoptionRecord(record) {
     const records = getAdoptionRecords();
     records.unshift(record);
-    try {
-        localStorage.setItem(ADOPTION_RECORDS_KEY, JSON.stringify(records));
-    } catch (error) {
-        // Storage can be unavailable when browser privacy settings block it.
-        return;
-    }
+    localStorage.setItem(ADOPTION_RECORDS_KEY, JSON.stringify(records));
 }
 
 function escapeHtml(value) {
@@ -26,29 +26,65 @@ function escapeHtml(value) {
     return element.innerHTML;
 }
 
-function renderAdoptionRecords() {
-    const container = document.getElementById("adoption-records");
+function renderAdminRecords() {
+    const container = document.getElementById("admin-records");
     if (!container) {
         return;
     }
 
-    const records = getAdoptionRecords();
-    if (records.length === 0) {
-        container.innerHTML = "<p class=\"records-empty\">No pets have been recorded as adopted yet.</p>";
-        return;
-    }
+    const count = document.getElementById("admin-record-count");
+    try {
+        const records = getAdoptionRecords();
+        if (count) {
+            count.textContent = records.length;
+        }
 
-    container.innerHTML = `
-        <div class="records-list">
-            ${records.map((record) => `
-                <article class="record-card">
-                    <strong>${escapeHtml(record.pet)}</strong>
-                    <p>Adopter: ${escapeHtml(record.fullname)}</p>
-                    <p>Date: ${escapeHtml(new Date(record.adoptionDate).toLocaleString())}</p>
-                </article>
-            `).join("")}
-        </div>
-    `;
+        if (records.length === 0) {
+            container.innerHTML = "<p class=\"records-empty\">No adoption applications have been submitted yet.</p>";
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Contact</th>
+                            <th>Pet</th>
+                            <th>Housing</th>
+                            <th>Reason</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${records.map((record) => {
+                            const applicant = record && typeof record === "object" ? record : {};
+                            const date = new Date(applicant.adoptionDate);
+                            const submitted = Number.isNaN(date.getTime())
+                                ? "—"
+                                : date.toLocaleString();
+                            return `
+                                <tr>
+                                    <td>${escapeHtml(applicant.fullname || "—")}</td>
+                                    <td>${escapeHtml(applicant.email || "—")}<br>${escapeHtml(applicant.phone || "")}</td>
+                                    <td>${escapeHtml(applicant.pet || "—")}</td>
+                                    <td>${escapeHtml(applicant.housing || "—")}</td>
+                                    <td>${escapeHtml(applicant.reason || "—")}</td>
+                                    <td>${escapeHtml(submitted)}</td>
+                                </tr>
+                            `;
+                        }).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    } catch (error) {
+        if (count) {
+            count.textContent = "—";
+        }
+        container.innerHTML = "<p class=\"records-empty\">Unable to load applications from this browser.</p>";
+    }
 }
 
 function adoptPet(petName) {
@@ -118,17 +154,30 @@ if (adoptionForm) {
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim();
         const pet = document.getElementById("pet").value;
+        const housing = document.getElementById("housing");
+        const reason = document.getElementById("reason");
         const adoptionDate = new Date().toISOString();
-
-        saveAdoptionRecord({
-            fullname,
-            email,
-            phone,
-            pet,
-            adoptionDate
-        });
-
         const message = document.getElementById("message");
+
+        try {
+            saveAdoptionRecord({
+                fullname,
+                email,
+                phone,
+                pet,
+                housing: housing ? housing.value : "",
+                reason: reason ? reason.value.trim() : "",
+                adoptionDate
+            });
+        } catch (error) {
+            if (message) {
+                message.textContent =
+                    "Your application could not be saved in this browser. Please try again.";
+                message.style.color = "red";
+            }
+            return;
+        }
+
         if (message) {
             message.textContent =
                 "Thank you, " + fullname +
@@ -138,8 +187,7 @@ if (adoptionForm) {
         }
 
         adoptionForm.reset();
-        renderAdoptionRecords();
     });
 }
 
-renderAdoptionRecords();
+renderAdminRecords();
