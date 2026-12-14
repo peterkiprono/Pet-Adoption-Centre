@@ -27,6 +27,97 @@
         </div>
       </div>
       <div class="pet-grid adopt-grid" id="adopt-grid"></div>
+
+<!-- PET ADOPTION APPLICATION FORM -->
+<section class="section" id="adoption-application">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Give a pet a home</span>
+      <h2>Adoption Application</h2>
+      <p>Complete the form below to apply for your new companion.</p>
+    </div>
+
+    <form
+      action="https://formspree.io/f/xnpvqeqr"
+      method="POST"
+      class="contact-form"
+    >
+
+      <div class="form-group">
+        <label for="applicant-name">Full Name</label>
+        <input
+          type="text"
+          id="applicant-name"
+          name="Full Name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="applicant-email">Email Address</label>
+        <input
+          type="email"
+          id="applicant-email"
+          name="Email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="applicant-phone">Phone Number</label>
+        <input
+          type="tel"
+          id="applicant-phone"
+          name="Phone Number"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="pet-name">Name of Pet You Want to Adopt</label>
+        <input
+          type="text"
+          id="pet-name"
+          name="Pet Name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="housing">Your Housing Situation</label>
+        <select id="housing" name="Housing Situation" required>
+          <option value="">Select an option</option>
+          <option value="Own house">Own house</option>
+          <option value="Rent">Rent</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Why do you want to adopt this pet?</label>
+        <textarea
+          id="reason"
+          name="Reason for Adoption"
+          rows="5"
+          required
+        ></textarea>
+      </div>
+
+      <input
+        type="hidden"
+        name="Application Status"
+        value="Pending"
+      >
+
+      <button type="submit" class="btn btn-primary">
+        Submit Adoption Application
+      </button>
+
+    </form>
+  </div>
+</section>
+<!-- END PET ADOPTION APPLICATION FORM -->
+
     </div></section>
   </main>
   <footer class="site-footer"><div class="container footer-grid">
